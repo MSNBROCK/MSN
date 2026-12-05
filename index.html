@@ -74,10 +74,10 @@
         <div class="welcome-row"><div><div class="eyebrow">ACCOUNT OVERVIEW</div><h1>Good to see you, <span id="welcomeName">Client</span>.</h1><p class="muted">Here is your account snapshot.</p></div><div class="date-chip" id="todayLabel"></div></div>
         <div class="notice"><span>ⓘ</span><div><b>BROCK </b><p>All account balances and portfolio values shown here are fictional figures, deposits, withdrawable funds or bank records.</p></div></div>
         <div class="stats-grid">
-          <article class="stat-card balance-card"><div class="stat-top"><span>Main account balance</span><span class="stat-icon">₹</span></div><div class="stat-value" id="balanceValue">₹250.00 Cr</div><div class="stat-foot"><span class="positive">●</span> Simulated starting balance</div></article>
+          <article class="stat-card balance-card"><div class="stat-top"><span>Main account balance</span><span class="stat-icon">₹</span></div><div class="stat-value" id="balanceValue">₹250.00 Cr</div><div class="stat-foot"><span class="positive">●</span> starting balance</div></article>
           <article class="stat-card"><div class="stat-top"><span>Available balance</span><span class="stat-icon">◈</span></div><div class="stat-value" id="availableValue">₹250.00 Cr</div><div class="stat-foot"> connected to a bank</div></article>
-          <article class="stat-card"><div class="stat-top"><span>Invested amount</span><span class="stat-icon">↗</span></div><div class="stat-value" id="investedValue">₹0.00</div><div class="stat-foot"> portfolio data</div></article>
-          <article class="stat-card"><div class="stat-top"><span>Pending requests</span><span class="stat-icon">◷</span></div><div class="stat-value" id="pendingValue">0</div><div class="stat-foot">  withdrawal requests</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Invested amount</span><span class="stat-icon">↗</span></div><div class="stat-value" id="investedValue">₹45000000.00</div><div class="stat-foot"> portfolio data</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Pending requests</span><span class="stat-icon">◷</span></div><div class="stat-value" id="pendingValue">4500</div><div class="stat-foot">  withdrawal requests</div></article>
         </div>
         <div class="content-grid">
           <article class="panel chart-panel"><div class="panel-heading"><div><h3>Market overview</h3><p>Live market widget • external data provider</p></div><button class="text-button" data-goto="markets">View markets →</button></div><div id="overviewChart" class="tradingview-box"></div></article>
@@ -97,18 +97,18 @@
         <div class="page-intro"><div class="eyebrow">ASSET SUMMARY</div><h1>Portfolio</h1><p class="muted">Illustrative holdings .</p></div>
         <div class="stats-grid">
           <article class="stat-card"><div class="stat-top"><span>Portfolio value</span><span class="stat-icon">◫</span></div><div class="stat-value">₹5000.00</div><div class="stat-foot">  real assets held</div></article>
-          <article class="stat-card"><div class="stat-top"><span>Shares owned</span><span class="stat-icon">▤</span></div><div class="stat-value">5000</div><div class="stat-foot">Demo holdings</div></article>
-          <article class="stat-card"><div class="stat-top"><span>Crypto assets</span><span class="stat-icon">₿</span></div><div class="stat-value">60.0000</div><div class="stat-foot">Demo holdings</div></article>
-          <article class="stat-card"><div class="stat-top"><span>Unrealised P/L</span><span class="stat-icon">⌁</span></div><div class="stat-value">₹6000.00</div><div class="stat-foot">No trading executed</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Shares owned</span><span class="stat-icon">▤</span></div><div class="stat-value">5000</div><div class="stat-foot"> holdings</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Crypto assets</span><span class="stat-icon">₿</span></div><div class="stat-value">60.0000</div><div class="stat-foot"> holdings</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Unrealised P/L</span><span class="stat-icon">⌁</span></div><div class="stat-value">₹6000.00</div><div class="stat-foot"> trading executed</div></article>
         </div>
         <article class="panel empty-state"><div class="empty-icon">◫</div><h3>Your  portfolio is ready</h3><p> holdings can be added  brokerage orders or real trades are placed by this website.</p><button class="btn btn-secondary" data-goto="markets">Explore market charts</button></article>
       </section>
 
       <section id="page-withdrawal" class="page hidden">
         <div class="page-intro"><div class="eyebrow">SERVICE REQUESTS</div><h1>Withdrawal request</h1><p class="muted">Submit a simulated request and review the example tracking workflow.</p></div>
-        <div class="notice warning"><span>!</span><div><b>  only — no money moves</b><p>This form does contact a bank, verify identity, or initiate a payment. Use fictional information only. enter real Aadhaar, PAN, bank account or UPI details.</p></div></div>
+        <div class="notice warning"><span>!</span><div><b>   money moves</b><p>This form contact a bank, verify identity, or initiate a payment. Use fictional information only. enter real Aadhaar, PAN, bank account or UPI details.</p></div></div>
         <div class="form-layout">
-          <article class="panel form-panel"><div class="panel-heading"><div><h3>Request details</h3><p>All fields are for demonstration</p></div><span class="pill pill-amber">SIMULATED</span></div>
+          <article class="panel form-panel"><div class="panel-heading"><div><h3>Request details</h3><p>All fields are for demonstration</p></div><span class="pill pill-amber">BROCK</span></div>
             <form id="withdrawalForm">
               <div class="form-grid"><div class="field"><label>Client name</label><input id="withdrawName" readonly></div><div class="field"><label>Client ID</label><input id="withdrawId" readonly></div>
               <div class="field"><label> withdrawal amount (₹)</label><input id="withdrawAmount" type="number" min="1" step="1" placeholder="Enter amount" required></div><div class="field"><label>  reference / UTR</label><input id="withdrawRef" maxlength="30" placeholder="Optional fictional reference"></div>
@@ -125,7 +125,7 @@
       </section>
 
       <section id="page-tracking" class="page hidden">
-        <div class="page-intro"><div class="eyebrow">REQUEST STATUS</div><h1>Request tracking</h1><p class="muted">A sample order-style timeline with a browser-persisted 74-day countdown.</p></div>
+        <div class="page-intro"><div class="eyebrow">REQUEST STATUS</div><h1>Request tracking</h1><p class="muted">A order-style timeline with a browser-persisted 74-day countdown.</p></div>
         <div id="trackingContent"></div>
       </section>
 
