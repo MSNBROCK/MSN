@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071426">
+  <title>BROCK Banking | Financial Demo Terminal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://s3.tradingview.com/tv.js"></script>
+</head>
+<body>
+  <div class="demo-ribbon">EDUCATIONAL DEMO • NOT A BANK • NO REAL MONEY OR KYC PROCESSING</div>
+
+  <section id="loginScreen" class="login-shell">
+    <div class="login-art">
+      <div class="brand brand-large"><span class="brand-mark">B</span><span>BROCK<span class="brand-light">BANKING</span></span></div>
+      <div class="login-copy">
+        <div class="eyebrow">FINANCIAL DEMO TERMINAL</div>
+        <h1>Clarity for every<br><span>financial decision.</span></h1>
+        <p>A polished educational interface for account dashboards, market charts and simulated withdrawal workflows.</p>
+      </div>
+      <div class="login-foot">MARKET DATA WIDGETS REQUIRE AN INTERNET CONNECTION</div>
+    </div>
+    <div class="login-panel">
+      <div class="login-card">
+        <div class="eyebrow">WELCOME BACK</div>
+        <h2>Sign in to BROCK</h2>
+        <p class="muted">Use one of the demo client credentials.</p>
+        <form id="loginForm">
+          <label for="clientId">Client ID</label>
+          <input id="clientId" autocomplete="username" placeholder="e.g. BRCLT-45871293" required>
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="current-password" placeholder="Enter demo password" required>
+          <button class="btn btn-primary full" type="submit">Sign in <span>→</span></button>
+          <div id="loginError" class="form-error" aria-live="polite"></div>
+        </form>
+        <div class="login-divider"><span>DEMO ADMIN</span></div>
+        <button id="adminLoginBtn" class="btn btn-ghost full">Open administrator demo</button>
+        <div class="login-note">Demo client data is stored in this browser only. Do not enter real passwords, identity numbers or bank details.</div>
+      </div>
+    </div>
+  </section>
+
+  <div id="appShell" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark">B</span><span>BROCK<span class="brand-light">BANKING</span></span></div>
+      <div class="side-label">WORKSPACE</div>
+      <nav id="mainNav">
+        <button class="nav-item active" data-page="overview"><span>▦</span> Overview</button>
+        <button class="nav-item" data-page="markets"><span>⌁</span> Markets</button>
+        <button class="nav-item" data-page="portfolio"><span>◫</span> Portfolio</button>
+        <button class="nav-item" data-page="withdrawal"><span>↗</span> Withdrawal request</button>
+        <button class="nav-item" data-page="tracking"><span>◷</span> Request tracking</button>
+        <button class="nav-item" data-page="activity"><span>≡</span> Activity</button>
+        <button class="nav-item admin-only hidden" data-page="admin"><span>⚙</span> Admin console</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="security-card"><div class="security-icon">✓</div><div><b>Demo environment</b><small>No live banking actions</small></div></div>
+        <button id="logoutBtn" class="logout-btn">↪ <span>Sign out</span></button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button id="mobileMenu" class="mobile-menu">☰</button>
+        <div><div class="top-kicker">BROCK FINANCIAL PLATFORM</div><div class="top-title" id="pageTitle">Overview</div></div>
+        <div class="top-right"><span class="market-status"><i></i> MARKET DATA</span><div class="avatar" id="userAvatar">S</div><div><b id="userName">Client</b><small id="userRole">Client account</small></div></div>
+      </header>
+
+      <section id="page-overview" class="page">
+        <div class="welcome-row"><div><div class="eyebrow">ACCOUNT OVERVIEW</div><h1>Good to see you, <span id="welcomeName">Client</span>.</h1><p class="muted">Here is your simulated account snapshot.</p></div><div class="date-chip" id="todayLabel"></div></div>
+        <div class="notice"><span>ⓘ</span><div><b>Educational simulation</b><p>All account balances and portfolio values shown here are fictional demo figures, not deposits, withdrawable funds or bank records.</p></div></div>
+        <div class="stats-grid">
+          <article class="stat-card balance-card"><div class="stat-top"><span>Main account balance</span><span class="stat-icon">₹</span></div><div class="stat-value" id="balanceValue">₹250.00 Cr</div><div class="stat-foot"><span class="positive">●</span> Simulated starting balance</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Available demo balance</span><span class="stat-icon">◈</span></div><div class="stat-value" id="availableValue">₹250.00 Cr</div><div class="stat-foot">Not connected to a bank</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Invested amount</span><span class="stat-icon">↗</span></div><div class="stat-value" id="investedValue">₹0.00</div><div class="stat-foot">Illustrative portfolio data</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Pending requests</span><span class="stat-icon">◷</span></div><div class="stat-value" id="pendingValue">0</div><div class="stat-foot">Simulated withdrawal requests</div></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel chart-panel"><div class="panel-heading"><div><h3>Market overview</h3><p>Live market widget • external data provider</p></div><button class="text-button" data-goto="markets">View markets →</button></div><div id="overviewChart" class="tradingview-box"></div></article>
+          <article class="panel"><div class="panel-heading"><div><h3>Account profile</h3><p>Your demo account details</p></div><span class="pill pill-blue">ACTIVE DEMO</span></div><div class="profile-list"><div><span>Account holder</span><b id="profileName">—</b></div><div><span>Client ID</span><b id="profileId">—</b></div><div><span>Account type</span><b>Educational client</b></div><div><span>Currency</span><b>INR (₹)</b></div><div><span>Market access</span><b>View-only widgets</b></div></div></article>
+        </div>
+        <article class="panel"><div class="panel-heading"><div><h3>Recent activity</h3><p>Latest actions in this browser</p></div><button class="text-button" data-goto="activity">All activity →</button></div><div id="recentActivity" class="activity-list"></div></article>
+      </section>
+
+      <section id="page-markets" class="page hidden">
+        <div class="page-intro"><div class="eyebrow">MARKET INTELLIGENCE</div><h1>Markets</h1><p class="muted">Embedded market charts from TradingView. Quotes may be delayed and availability depends on the provider.</p></div>
+        <div class="market-tabs"><button class="market-tab active" data-symbol="NASDAQ:AAPL">Equities</button><button class="market-tab" data-symbol="NSE:NIFTY">NIFTY 50</button><button class="market-tab" data-symbol="BSE:SENSEX">SENSEX</button><button class="market-tab" data-symbol="BINANCE:BTCUSDT">Bitcoin</button><button class="market-tab" data-symbol="BINANCE:ETHUSDT">Ethereum</button></div>
+        <article class="panel"><div class="panel-heading"><div><h3 id="marketChartTitle">Apple Inc. · AAPL</h3><p>Interactive advanced chart</p></div><span class="pill pill-blue">EXTERNAL MARKET DATA</span></div><div id="mainMarketChart" class="main-tradingview-box"></div></article>
+        <article class="panel"><div class="panel-heading"><div><h3>Market watch</h3><p>Provider-powered symbols</p></div></div><div id="marketOverview" class="market-widget"></div></article>
+      </section>
+
+      <section id="page-portfolio" class="page hidden">
+        <div class="page-intro"><div class="eyebrow">ASSET SUMMARY</div><h1>Portfolio</h1><p class="muted">Illustrative holdings for the educational project.</p></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Portfolio value</span><span class="stat-icon">◫</span></div><div class="stat-value">₹0.00</div><div class="stat-foot">No real assets held</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Shares owned</span><span class="stat-icon">▤</span></div><div class="stat-value">0</div><div class="stat-foot">Demo holdings</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Crypto assets</span><span class="stat-icon">₿</span></div><div class="stat-value">0.0000</div><div class="stat-foot">Demo holdings</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Unrealised P/L</span><span class="stat-icon">⌁</span></div><div class="stat-value">₹0.00</div><div class="stat-foot">No trading executed</div></article>
+        </div>
+        <article class="panel empty-state"><div class="empty-icon">◫</div><h3>Your demo portfolio is ready</h3><p>Sample holdings can be added for a classroom demonstration. No brokerage orders or real trades are placed by this website.</p><button class="btn btn-secondary" data-goto="markets">Explore market charts</button></article>
+      </section>
+
+      <section id="page-withdrawal" class="page hidden">
+        <div class="page-intro"><div class="eyebrow">SERVICE REQUESTS</div><h1>Withdrawal request</h1><p class="muted">Submit a simulated request and review the example tracking workflow.</p></div>
+        <div class="notice warning"><span>!</span><div><b>Demo only — no money moves</b><p>This form does not contact a bank, verify identity, or initiate a payment. Use fictional information only. Never enter real Aadhaar, PAN, bank account or UPI details.</p></div></div>
+        <div class="form-layout">
+          <article class="panel form-panel"><div class="panel-heading"><div><h3>Request details</h3><p>All fields are for demonstration</p></div><span class="pill pill-amber">SIMULATED</span></div>
+            <form id="withdrawalForm">
+              <div class="form-grid"><div class="field"><label>Client name</label><input id="withdrawName" readonly></div><div class="field"><label>Client ID</label><input id="withdrawId" readonly></div>
+              <div class="field"><label>Demo withdrawal amount (₹)</label><input id="withdrawAmount" type="number" min="1" step="1" placeholder="Enter amount" required></div><div class="field"><label>Demo reference / UTR</label><input id="withdrawRef" maxlength="30" placeholder="Optional fictional reference"></div>
+              <div class="field full-field"><label>Bank name (fictional example)</label><input id="bankName" placeholder="Example Bank (demo)" required></div>
+              <div class="field"><label>Masked account reference</label><input id="bankRef" placeholder="XXXX-DEMO-0000" required></div><div class="field"><label>IFSC-style demo code</label><input id="ifsc" placeholder="DEMO0000001" required></div></div>
+              <div class="section-divider"><span>DEMO KYC DECLARATION</span></div>
+              <div class="form-grid"><div class="field"><label>Full name (fictional)</label><input id="kycName" placeholder="Demo full name" required></div><div class="field"><label>Date of birth (fictional)</label><input id="kycDob" type="date" required></div><div class="field"><label>Document type</label><select id="kycDoc"><option>Sample ID card (fictional)</option><option>Training PAN placeholder</option><option>Training Aadhaar placeholder</option><option>Voter ID placeholder</option></select></div><div class="field"><label>Demo document reference</label><input id="kycDocRef" placeholder="SAMPLE-XXXX" required></div><div class="field full-field"><label>Address (fictional)</label><textarea id="kycAddress" rows="2" placeholder="Use a made-up classroom example address" required></textarea></div></div>
+              <label class="check-row"><input id="demoAgreement" type="checkbox" required><span>I understand this is a simulated classroom workflow. No real KYC, bank verification or withdrawal will occur.</span></label>
+              <button class="btn btn-primary full" type="submit">Submit demo request <span>→</span></button><div id="withdrawError" class="form-error"></div>
+            </form>
+          </article>
+          <aside class="panel side-summary"><h3>Request summary</h3><div class="summary-amount">₹250.00 Cr</div><small>Illustrative starting balance</small><div class="summary-line"><span>Account</span><b id="summaryClient">—</b></div><div class="summary-line"><span>Processing timeline</span><b>74 days (simulation)</b></div><div class="summary-line"><span>Request fee</span><b>₹0.00</b></div><div class="summary-disclaimer">The displayed balance is fictional demo data. The website cannot hold, transfer or release funds.</div></aside>
+        </div>
+      </section>
+
+      <section id="page-tracking" class="page hidden">
+        <div class="page-intro"><div class="eyebrow">REQUEST STATUS</div><h1>Request tracking</h1><p class="muted">A sample order-style timeline with a browser-persisted 74-day countdown.</p></div>
+        <div id="trackingContent"></div>
+      </section>
+
+      <section id="page-activity" class="page hidden">
+        <div class="page-intro"><div class="eyebrow">ACCOUNT RECORDS</div><h1>Activity</h1><p class="muted">A local history of demo actions on this device.</p></div>
+        <article class="panel"><div class="panel-heading"><div><h3>Activity history</h3><p>Stored locally in this browser</p></div></div><div id="activityList" class="activity-list"></div></article>
+      </section>
+
+      <section id="page-admin" class="page hidden">
+        <div class="page-intro"><div class="eyebrow">ADMINISTRATION</div><h1>Admin console</h1><p class="muted">Manage fictional classroom records stored in this browser.</p></div>
+        <div class="notice warning"><span>!</span><div><b>Client-side demo controls are not secure</b><p>Do not use this front-end-only project for real banking, customer data, or production authentication.</p></div></div>
+        <div class="stats-grid"><article class="stat-card"><div class="stat-top"><span>Demo clients</span><span class="stat-icon">♙</span></div><div class="stat-value" id="adminClientCount">14</div></article><article class="stat-card"><div class="stat-top"><span>Requests submitted</span><span class="stat-icon">↗</span></div><div class="stat-value" id="adminRequestCount">0</div></article><article class="stat-card"><div class="stat-top"><span>Combined displayed balance</span><span class="stat-icon">₹</span></div><div class="stat-value">₹3,500 Cr</div></article></div>
+        <article class="panel"><div class="panel-heading"><div><h3>Client directory</h3><p>All 14 sample client accounts</p></div><button class="btn btn-secondary btn-small" id="exportCsv">Export CSV</button></div><div class="table-wrap"><table><thead><tr><th>Client</th><th>Client ID</th><th>Demo balance</th><th>Requests</th><th>Role</th></tr></thead><tbody id="clientTable"></tbody></table></div></article>
+        <article class="panel"><div class="panel-heading"><div><h3>Withdrawal requests</h3><p>Update the simulated status for demonstration</p></div></div><div class="table-wrap"><table><thead><tr><th>Request ID</th><th>Client</th><th>Amount</th><th>Submitted</th><th>Status</th><th>Update</th></tr></thead><tbody id="requestTable"></tbody></table></div></article>
+      </section>
+
+      <footer class="footer-note">BROCK BANKING is an independent educational demo. It is not a bank, broker, exchange or payment service. Market widgets are supplied by third parties.</footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
